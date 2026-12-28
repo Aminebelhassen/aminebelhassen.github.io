@@ -209,6 +209,32 @@ app-cv-menu { position: relative; display: block; }
 .project-links a:not([href]) { color: var(--muted); font-weight: 500; }
 .project-links .icon { width: 16px; height: 16px; }
 
+/* Projet avec captures : toute la carte ouvre la fenêtre. */
+.has-preview { position: relative; transition: opacity .5s ease, transform .5s ease, border-color .2s; }
+.has-preview:hover { border-color: var(--accent); }
+.project-preview { display: block; width: 100%; margin-top: 18px; padding: 0; border: 0; background: none; }
+.project-preview::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.project-preview:focus-visible { outline: none; }
+.project-preview:focus-visible::after { outline: 2px solid var(--sky); outline-offset: 3px; }
+.project-preview img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 9px; }
+
+/* Page figée sans décalage ; la couleur prolonge le fond assombri sous la barre de défilement. */
+html:has(.project-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background: #4c525f; }
+html:has(.dark-theme .project-dialog[open]) { background: #060f21; }
+.project-dialog { width: min(920px, calc(100% - 32px)); max-width: none; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(4, 12, 28, .4); }
+.project-dialog[open] { display: flex; }
+.project-dialog::backdrop { background: rgba(4, 12, 28, .7); }
+.project-dialog-content { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.project-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.project-dialog-body { padding: 20px; overflow: auto; overscroll-behavior: contain; }
+.project-dialog-body img { width: 100%; height: auto; aspect-ratio: 1.9; max-height: 50vh; object-fit: contain; }
+.project-dialog-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 12px 0 16px; color: var(--muted); font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.project-dialog-body p { margin-bottom: 14px; color: var(--muted); font-size: .92rem; }
+.round-button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--control-line); border-radius: 50%; background: transparent; color: var(--ink); }
+.round-button:hover { background: var(--control-hover); }
+.previous .icon { transform: rotate(90deg); }
+.next .icon { transform: rotate(-90deg); }
+
 /* ===== 9. Compétences ===== */
 .skill .tags { margin-top: 18px; }
 .skill .tag, .other-skills .tag { display: inline-flex; align-items: center; gap: 7px; }

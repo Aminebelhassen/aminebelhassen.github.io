@@ -9,7 +9,7 @@
 
     <div class="grid-3">
       @for (project of projects; track $index) {
-        <article class="card project reveal">
+        <article class="card project reveal" [class.has-preview]="project.screenshots">
           <div class="block-title">
             <div class="square" [class]="project.color"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
             <div>
@@ -18,8 +18,40 @@
           </div>
           <p class="project-description">{{ i18n.t(project.description) }}</p>
           <div class="tags">@for (tech of project.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
+          @if (project.screenshots; as shots) {
+            <button type="button" class="project-preview" aria-haspopup="dialog" (click)="open(project)"
+              [attr.aria-label]="i18n.t('Voir les captures du projet') + ' : ' + i18n.t(project.title)">
+              <img [src]="shots[0]" alt="" width="1039" height="548" loading="lazy">
+            </button>
+          }
         </article>
       }
     </div>
   </div>
+
+  <dialog #dialog class="project-dialog" aria-labelledby="project-dialog-title" (click)="closeOutside($event)"
+    (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
+    @if (selected; as project) {
+      <div class="project-dialog-content">
+        <header>
+          <h3 id="project-dialog-title">{{ i18n.t(project.title) }}</h3>
+          <button type="button" class="round-button" (click)="close()" [attr.aria-label]="i18n.t('Fermer')">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="project-dialog-body">
+          @if (project.screenshots; as shots) {
+            <img [src]="shots[current]" [attr.alt]="i18n.t('Capture d’écran') + ' ' + (current + 1) + ' / ' + shots.length">
+            <div class="project-dialog-nav">
+              <button type="button" class="round-button previous" (click)="move(-1)" [attr.aria-label]="i18n.t('Capture précédente')"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <span aria-live="polite">{{ current + 1 }} / {{ shots.length }}</span>
+              <button type="button" class="round-button next" (click)="move(1)" [attr.aria-label]="i18n.t('Capture suivante')"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            </div>
+          }
+          <p>{{ i18n.t(project.description) }}</p>
+          <div class="tags">@for (tech of project.technologies; track $index) { <span class="tag">{{ tech }}</span> }</div>
+        </div>
+      </div>
+    }
+  </dialog>
 </section>

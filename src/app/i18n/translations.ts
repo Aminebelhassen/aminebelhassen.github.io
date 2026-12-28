@@ -85,6 +85,8 @@ export const EN: Record<string, string> = {
   'Module de gestion des congés': 'Leave management module',
   'Congés payés, sans solde, maladie avec certificat, maternité et paternité, selon les réglementations tunisienne et française.': 'Paid, unpaid, sick leave with certificate, maternity and paternity leave, compliant with Tunisian and French regulations.',
   'Formatage CV et matching CV': 'Resume formatting and matching',
+  'Voir les captures du projet': 'View project screenshots', 'Capture d’écran': 'Screenshot',
+  'Capture précédente': 'Previous screenshot', 'Capture suivante': 'Next screenshot', 'Fermer': 'Close',
   'd’expérience': 'of experience',
   'Extraction des données de CV, avec modification et suppression depuis l’interface Angular ; mise en forme automatique au modèle de la société, avec logo et masquage des coordonnées ; matching et scoring des candidats.': 'Resume data extraction, with editing and deletion from the Angular interface; automatic formatting to the company template, with logo and masking of contact details; candidate matching and scoring.',
   'Tests unitaires (JUnit, Jasmine)': 'Unit testing (JUnit, Jasmine)',
